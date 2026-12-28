@@ -13,6 +13,9 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Bug {
@@ -21,9 +24,12 @@ public class Bug {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "障害タイトルを入力してください")
+    @Size(max = 255, message = "255文字以内で入力してください")
     @Column(nullable = false)
     private String title;
 
+    @NotNull(message = "種別を選択してください")
     @Enumerated(EnumType.STRING)
     private BugType type;
 
@@ -31,23 +37,30 @@ public class Bug {
     @Column(nullable = false)
     private BugStatus status = BugStatus.NEW;
 
+    @NotNull(message = "重要度を選択してください")
     @Enumerated(EnumType.STRING)
     private Severity severity;
 
+    @Size(max = 255, message = "255文字以内で入力してください")
     private String targetSystem;
 
+    @Size(max = 255, message = "255文字以内で入力してください")
     private String facility;
 
+    @NotBlank(message = "概要を入力してください")
     @Column(nullable = false, length = Length.LONG32)
     private String description;
 
     @Column(length = Length.LONG32)
     private String testData;
 
+    @Size(max = 255, message = "255文字以内で入力してください")
     private String environment;
 
+    @Size(max = 255, message = "255文字以内で入力してください")
     private String reporter;
 
+    @Size(max = 255, message = "255文字以内で入力してください")
     private String assignee;
 
     @CreationTimestamp
