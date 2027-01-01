@@ -1,5 +1,8 @@
 package com.example.bugtracker;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -12,6 +15,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 
 import jakarta.validation.Valid;
@@ -34,9 +38,21 @@ public class BugController {
     }
 
     @GetMapping
-    public String list(Model model) {
+    public String list(@RequestParam(required = false) BugStatus status, Model model) {
         Sort newestFirst = Sort.by(Sort.Direction.DESC, "createdAt", "id");
-        model.addAttribute("bugs", bugRepository.findAll(newestFirst));
+        // statusの指定がなければ全件、あれば絞り込む
+        model.addAttribute("bugs", status == null
+                ? bugRepository.findAll(newestFirst)
+                : bugRepository.findByStatus(status, newestFirst));
+
+        // ステータスの定義順に件数を入れる
+        Map<BugStatus, Long> statusCounts = new LinkedHashMap<>();
+        for (BugStatus s : BugStatus.values()) {
+            statusCounts.put(s, bugRepository.countByStatus(s));
+        }
+        model.addAttribute("statusCounts", statusCounts);
+        model.addAttribute("totalCount", bugRepository.count());
+        model.addAttribute("selectedStatus", status);
         return "bugs/list";
     }
 

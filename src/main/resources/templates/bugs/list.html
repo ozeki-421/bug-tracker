@@ -8,7 +8,22 @@
     <h1>不具合一覧</h1>
     <p><a th:href="@{/bugs/new}">新規登録</a></p>
 
-    <p th:if="${#lists.isEmpty(bugs)}">登録されている不具合はありません。</p>
+    <p>
+        <a th:href="@{/bugs}">すべて</a> <span th:text="|${totalCount}件|"></span>
+        <th:block th:each="entry : ${statusCounts}">
+            /
+            <a th:href="@{/bugs(status=${entry.key})}"
+               th:text="|${entry.key.displayName} ${entry.value}件|"></a>
+        </th:block>
+    </p>
+
+    <p>
+        表示中:
+        <strong th:text="${selectedStatus == null ? 'すべて' : selectedStatus.displayName}"></strong>
+    </p>
+
+    <p th:if="${#lists.isEmpty(bugs)}"
+       th:text="${selectedStatus == null ? '登録されている不具合はありません。' : '該当する不具合はありません。'}"></p>
 
     <table border="1" th:unless="${#lists.isEmpty(bugs)}">
         <thead>
