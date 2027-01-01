@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>不具合編集</title>
+</head>
+<body>
+    <h1>不具合編集</h1>
+
+    <form th:action="@{/bugs/{id}/edit(id=${id})}" th:object="${bug}" method="post">
+        <p>
+            <label for="title">障害タイトル(必須)</label><br>
+            <input type="text" th:field="*{title}" maxlength="255">
+            <span th:errors="*{title}" style="color: red"></span>
+        </p>
+        <p>
+            <label for="type">種別(必須)</label><br>
+            <select th:field="*{type}">
+                <option value="">選択してください</option>
+                <option th:each="item : ${types}" th:value="${item}" th:text="${item.displayName}"></option>
+            </select>
+            <span th:errors="*{type}" style="color: red"></span>
+        </p>
+        <p>
+            <label for="status">ステータス</label><br>
+            <select th:field="*{status}">
+                <option th:each="item : ${statuses}" th:value="${item}" th:text="${item.displayName}"></option>
+            </select>
+            <span th:errors="*{status}" style="color: red"></span>
+        </p>
+        <p>
+            <label for="severity">重要度(必須)</label><br>
+            <select th:field="*{severity}">
+                <option value="">選択してください</option>
+                <option th:each="item : ${severities}" th:value="${item}" th:text="${item.displayName}"></option>
+            </select>
+            <span th:errors="*{severity}" style="color: red"></span>
+        </p>
+        <p>
+            <label for="targetSystem">対象システム</label><br>
+            <input type="text" th:field="*{targetSystem}" maxlength="255">
+            <span th:errors="*{targetSystem}" style="color: red"></span>
+        </p>
+        <p>
+            <label for="facility">対象施設</label><br>
+            <input type="text" th:field="*{facility}" maxlength="255">
+            <span th:errors="*{facility}" style="color: red"></span>
+        </p>
+        <p>
+            <label for="description">概要(必須)</label><br>
+            <textarea th:field="*{description}" rows="5" cols="60"></textarea>
+            <span th:errors="*{description}" style="color: red"></span>
+        </p>
+        <p>
+            <label for="testData">テストデータ条件</label><br>
+            <textarea th:field="*{testData}" rows="5" cols="60"></textarea>
+            <span th:errors="*{testData}" style="color: red"></span>
+        </p>
+        <p>
+            <label for="environment">環境</label><br>
+            <input type="text" th:field="*{environment}" maxlength="255">
+            <span th:errors="*{environment}" style="color: red"></span>
+        </p>
+        <p>
+            <label for="reporter">報告者</label><br>
+            <input type="text" th:field="*{reporter}" maxlength="255">
+            <span th:errors="*{reporter}" style="color: red"></span>
+        </p>
+        <p>
+            <label for="assignee">担当者</label><br>
+            <input type="text" th:field="*{assignee}" maxlength="255">
+            <span th:errors="*{assignee}" style="color: red"></span>
+        </p>
+        <button type="submit">保存</button>
+    </form>
+
+    <p><a th:href="@{/bugs/{id}(id=${id})}">保存せずに詳細へ戻る</a></p>
+</body>
+</html>
