@@ -2,72 +2,81 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>不具合登録</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>不具合登録</h1>
+    <header class="site-header">不具合管理ツール</header>
 
-    <form th:action="@{/bugs}" th:object="${bug}" method="post">
-        <p>
-            <label for="title">障害タイトル(必須)</label><br>
-            <input type="text" th:field="*{title}" maxlength="255">
-            <span th:errors="*{title}" style="color: red"></span>
-        </p>
-        <p>
-            <label for="type">種別(必須)</label><br>
-            <select th:field="*{type}">
-                <option value="">選択してください</option>
-                <option th:each="item : ${types}" th:value="${item}" th:text="${item.displayName}"></option>
-            </select>
-            <span th:errors="*{type}" style="color: red"></span>
-        </p>
-        <p>ステータス<br>新規</p>
-        <p>
-            <label for="severity">重要度(必須)</label><br>
-            <select th:field="*{severity}">
-                <option value="">選択してください</option>
-                <option th:each="item : ${severities}" th:value="${item}" th:text="${item.displayName}"></option>
-            </select>
-            <span th:errors="*{severity}" style="color: red"></span>
-        </p>
-        <p>
-            <label for="targetSystem">対象システム</label><br>
-            <input type="text" th:field="*{targetSystem}" maxlength="255">
-            <span th:errors="*{targetSystem}" style="color: red"></span>
-        </p>
-        <p>
-            <label for="facility">対象施設</label><br>
-            <input type="text" th:field="*{facility}" maxlength="255">
-            <span th:errors="*{facility}" style="color: red"></span>
-        </p>
-        <p>
-            <label for="description">概要(必須)</label><br>
-            <textarea th:field="*{description}" rows="5" cols="60"></textarea>
-            <span th:errors="*{description}" style="color: red"></span>
-        </p>
-        <p>
-            <label for="testData">テストデータ条件</label><br>
-            <textarea th:field="*{testData}" rows="5" cols="60"></textarea>
-            <span th:errors="*{testData}" style="color: red"></span>
-        </p>
-        <p>
-            <label for="environment">環境</label><br>
-            <input type="text" th:field="*{environment}" maxlength="255">
-            <span th:errors="*{environment}" style="color: red"></span>
-        </p>
-        <p>
-            <label for="reporter">報告者</label><br>
-            <input type="text" th:field="*{reporter}" maxlength="255">
-            <span th:errors="*{reporter}" style="color: red"></span>
-        </p>
-        <p>
-            <label for="assignee">担当者</label><br>
-            <input type="text" th:field="*{assignee}" maxlength="255">
-            <span th:errors="*{assignee}" style="color: red"></span>
-        </p>
-        <button type="submit">登録</button>
-    </form>
+    <main class="card narrow">
+        <h1>不具合登録</h1>
 
-    <p><a th:href="@{/bugs}">一覧へ戻る</a></p>
+        <form th:action="@{/bugs}" th:object="${bug}" method="post">
+            <div class="field">
+                <label for="title">障害タイトル(必須)</label>
+                <input type="text" th:field="*{title}" th:errorclass="input-error" maxlength="255">
+                <span class="error" th:errors="*{title}"></span>
+            </div>
+            <div class="field">
+                <label for="type">種別(必須)</label>
+                <select th:field="*{type}" th:errorclass="input-error">
+                    <option value="">選択してください</option>
+                    <option th:each="item : ${types}" th:value="${item}" th:text="${item.displayName}"></option>
+                </select>
+                <span class="error" th:errors="*{type}"></span>
+            </div>
+            <div class="field">
+                <span class="label">ステータス</span>
+                <span class="badge status-NEW">新規</span>
+            </div>
+            <div class="field">
+                <label for="severity">重要度(必須)</label>
+                <select th:field="*{severity}" th:errorclass="input-error">
+                    <option value="">選択してください</option>
+                    <option th:each="item : ${severities}" th:value="${item}" th:text="${item.displayName}"></option>
+                </select>
+                <span class="error" th:errors="*{severity}"></span>
+            </div>
+            <div class="field">
+                <label for="targetSystem">対象システム</label>
+                <input type="text" th:field="*{targetSystem}" th:errorclass="input-error" maxlength="255">
+                <span class="error" th:errors="*{targetSystem}"></span>
+            </div>
+            <div class="field">
+                <label for="facility">対象施設</label>
+                <input type="text" th:field="*{facility}" th:errorclass="input-error" maxlength="255">
+                <span class="error" th:errors="*{facility}"></span>
+            </div>
+            <div class="field">
+                <label for="description">概要(必須)</label>
+                <textarea th:field="*{description}" th:errorclass="input-error" rows="5"></textarea>
+                <span class="error" th:errors="*{description}"></span>
+            </div>
+            <div class="field">
+                <label for="testData">テストデータ条件</label>
+                <textarea th:field="*{testData}" th:errorclass="input-error" rows="5"></textarea>
+                <span class="error" th:errors="*{testData}"></span>
+            </div>
+            <div class="field">
+                <label for="environment">環境</label>
+                <input type="text" th:field="*{environment}" th:errorclass="input-error" maxlength="255">
+                <span class="error" th:errors="*{environment}"></span>
+            </div>
+            <div class="field">
+                <label for="reporter">報告者</label>
+                <input type="text" th:field="*{reporter}" th:errorclass="input-error" maxlength="255">
+                <span class="error" th:errors="*{reporter}"></span>
+            </div>
+            <div class="field">
+                <label for="assignee">担当者</label>
+                <input type="text" th:field="*{assignee}" th:errorclass="input-error" maxlength="255">
+                <span class="error" th:errors="*{assignee}"></span>
+            </div>
+            <button type="submit" class="button">登録</button>
+        </form>
+
+        <p><a th:href="@{/bugs}">一覧へ戻る</a></p>
+    </main>
 </body>
 </html>

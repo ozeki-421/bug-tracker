@@ -2,10 +2,16 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>不具合管理ツール</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>不具合管理ツール</h1>
-    <p><a th:href="@{/bugs}">不具合一覧</a></p>
+    <header class="site-header">不具合管理ツール</header>
+
+    <main class="card narrow">
+        <h1>不具合管理ツール</h1>
+        <p><a class="button" th:href="@{/bugs}">不具合一覧</a></p>
+    </main>
 </body>
 </html>

@@ -2,73 +2,87 @@
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>不具合詳細</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-    <h1>不具合詳細</h1>
+    <header class="site-header">不具合管理ツール</header>
 
-    <p>
-        <a th:href="@{/bugs}">一覧へ戻る</a>
-        <a th:href="@{/bugs/{id}/edit(id=${bug.id})}">編集</a>
-    </p>
+    <main class="card narrow">
+        <h1>不具合詳細</h1>
 
-    <table border="1" th:object="${bug}">
-        <tr>
-            <th>ID</th>
-            <td th:text="*{id}"></td>
-        </tr>
-        <tr>
-            <th>障害タイトル</th>
-            <td th:text="*{title}"></td>
-        </tr>
-        <tr>
-            <th>種別</th>
-            <td th:text="*{type?.displayName}"></td>
-        </tr>
-        <tr>
-            <th>ステータス</th>
-            <td th:text="*{status?.displayName}"></td>
-        </tr>
-        <tr>
-            <th>重要度</th>
-            <td th:text="*{severity?.displayName}"></td>
-        </tr>
-        <tr>
-            <th>対象システム</th>
-            <td th:text="*{targetSystem}"></td>
-        </tr>
-        <tr>
-            <th>対象施設</th>
-            <td th:text="*{facility}"></td>
-        </tr>
-        <tr>
-            <th>概要</th>
-            <td th:text="*{description}" style="white-space: pre-wrap"></td>
-        </tr>
-        <tr>
-            <th>テストデータ条件</th>
-            <td th:text="*{testData}" style="white-space: pre-wrap"></td>
-        </tr>
-        <tr>
-            <th>環境</th>
-            <td th:text="*{environment}"></td>
-        </tr>
-        <tr>
-            <th>報告者</th>
-            <td th:text="*{reporter}"></td>
-        </tr>
-        <tr>
-            <th>担当者</th>
-            <td th:text="*{assignee}"></td>
-        </tr>
-        <tr>
-            <th>登録日</th>
-            <td th:text="*{#temporals.format(createdAt, 'yyyy/MM/dd HH:mm')}"></td>
-        </tr>
-        <tr>
-            <th>更新日</th>
-            <td th:text="*{#temporals.format(updatedAt, 'yyyy/MM/dd HH:mm')}"></td>
-        </tr>
-    </table>
+        <div class="actions">
+            <a class="button" th:href="@{/bugs/{id}/edit(id=${bug.id})}">編集</a>
+            <a th:href="@{/bugs}">一覧へ戻る</a>
+        </div>
+
+        <div class="table-wrap">
+            <table class="detail-table" th:object="${bug}">
+                <tr>
+                    <th>ID</th>
+                    <td th:text="*{id}"></td>
+                </tr>
+                <tr>
+                    <th>障害タイトル</th>
+                    <td th:text="*{title}"></td>
+                </tr>
+                <tr>
+                    <th>種別</th>
+                    <td th:text="*{type?.displayName}"></td>
+                </tr>
+                <tr>
+                    <th>ステータス</th>
+                    <td>
+                        <span th:if="${bug.status != null}" th:class="|badge status-${bug.status.name()}|"
+                              th:text="${bug.status.displayName}"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <th>重要度</th>
+                    <td>
+                        <span th:if="${bug.severity != null}" th:class="|badge severity-${bug.severity.name()}|"
+                              th:text="${bug.severity.displayName}"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <th>対象システム</th>
+                    <td th:text="*{targetSystem}"></td>
+                </tr>
+                <tr>
+                    <th>対象施設</th>
+                    <td th:text="*{facility}"></td>
+                </tr>
+                <tr>
+                    <th>概要</th>
+                    <td class="multiline" th:text="*{description}"></td>
+                </tr>
+                <tr>
+                    <th>テストデータ条件</th>
+                    <td class="multiline" th:text="*{testData}"></td>
+                </tr>
+                <tr>
+                    <th>環境</th>
+                    <td th:text="*{environment}"></td>
+                </tr>
+                <tr>
+                    <th>報告者</th>
+                    <td th:text="*{reporter}"></td>
+                </tr>
+                <tr>
+                    <th>担当者</th>
+                    <td th:text="*{assignee}"></td>
+                </tr>
+                <tr>
+                    <th>登録日</th>
+                    <td th:text="*{#temporals.format(createdAt, 'yyyy/MM/dd HH:mm')}"></td>
+                </tr>
+                <tr>
+                    <th>更新日</th>
+                    <td th:text="*{#temporals.format(updatedAt, 'yyyy/MM/dd HH:mm')}"></td>
+                </tr>
+            </table>
+        </div>
+    </main>
 </body>
 </html>
