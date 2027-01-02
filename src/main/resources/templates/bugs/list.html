@@ -13,11 +13,20 @@
         <h1>不具合一覧</h1>
         <p><a class="button" th:href="@{/bugs/new}">新規登録</a></p>
 
+        <form class="search" th:action="@{/bugs}" method="get">
+            <input type="hidden" name="status" th:if="${selectedStatus != null}"
+                   th:value="${selectedStatus.name()}">
+            <input type="text" name="keyword" th:value="${keyword}"
+                   placeholder="タイトル・概要を検索" aria-label="キーワード">
+            <button type="submit" class="button">検索</button>
+            <a th:href="${selectedStatus == null} ? @{/bugs} : @{/bugs(status=${selectedStatus})}">クリア</a>
+        </form>
+
         <nav class="filters">
-            <a th:href="@{/bugs}" th:class="${selectedStatus == null} ? 'filter active' : 'filter'"
+            <a th:href="@{/bugs(keyword=${keyword})}" th:class="${selectedStatus == null} ? 'filter active' : 'filter'"
                th:text="|すべて ${totalCount}件|"></a>
             <a th:each="entry : ${statusCounts}"
-               th:href="@{/bugs(status=${entry.key})}"
+               th:href="@{/bugs(status=${entry.key},keyword=${keyword})}"
                th:class="${selectedStatus == entry.key} ? 'filter active' : 'filter'"
                th:text="|${entry.key.displayName} ${entry.value}件|"></a>
         </nav>
@@ -28,7 +37,7 @@
         </p>
 
         <p th:if="${#lists.isEmpty(bugs)}"
-           th:text="${selectedStatus == null ? '登録されている不具合はありません。' : '該当する不具合はありません。'}"></p>
+           th:text="${selectedStatus == null and keyword.isEmpty() ? '登録されている不具合はありません。' : '該当する不具合はありません。'}"></p>
 
         <div class="table-wrap" th:unless="${#lists.isEmpty(bugs)}">
             <table class="list-table">

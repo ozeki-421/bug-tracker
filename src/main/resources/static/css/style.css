@@ -51,6 +51,10 @@ a { color: #1a5fb4; }
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 16px 0; }
 
+/* ===== 検索 ===== */
+.search { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0; }
+.search input[type="text"] { flex: 1 1 220px; width: auto; max-width: 420px; }
+
 /* ===== 絞り込み ===== */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
 .filter {

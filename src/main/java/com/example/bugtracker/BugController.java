@@ -38,12 +38,12 @@ public class BugController {
     }
 
     @GetMapping
-    public String list(@RequestParam(required = false) BugStatus status, Model model) {
+    public String list(@RequestParam(required = false) BugStatus status,
+            @RequestParam(defaultValue = "") String keyword, Model model) {
         Sort newestFirst = Sort.by(Sort.Direction.DESC, "createdAt", "id");
-        // statusの指定がなければ全件、あれば絞り込む
-        model.addAttribute("bugs", status == null
-                ? bugRepository.findAll(newestFirst)
-                : bugRepository.findByStatus(status, newestFirst));
+        String word = keyword.strip(); // 前後の空白は無視する
+        model.addAttribute("bugs", bugRepository.search(status, word, newestFirst));
+        model.addAttribute("keyword", word);
 
         // ステータスの定義順に件数を入れる
         Map<BugStatus, Long> statusCounts = new LinkedHashMap<>();
